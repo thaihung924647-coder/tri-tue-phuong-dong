@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tinh Hoa Triết Học Phương Đông - Lão Tử & Khổng Tử</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0f1016;
+            color: #e2e8f0;
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Hiệu ứng nền mờ ảo */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #d4af37, #854d0e);
+            top: -100px;
+            left: -100px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+            bottom: -100px;
+            right: -100px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            padding: 40px;
+            background: rgba(26, 28, 36, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #d4af37;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .quote-box {
+            min-height: 160px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .quote-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            line-height: 1.6;
+            color: #f8fafc;
+            margin-bottom: 20px;
+            transition: all 0.5s ease;
+        }
+
+        .quote-author {
+            font-size: 1.1rem;
+            color: #d4af37;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: all 0.5s ease;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #d4af37, #aa820a);
+            color: #0f1016;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+            background: linear-gradient(135deg, #e6c547, #c2930b);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        /* Hiệu ứng chuyển động mờ dần */
+        .fade {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: #64748b;
+            letter-spacing: 1px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Tinh Hoa Triết Học</h1>
+            <p>Trí tuệ ngàn năm từ Lão Tử & Khổng Tử</p>
+        </header>
+
+        <div class="quote-box">
+            <p id="quote" class="quote-text show">"Tri túc bất nhục, tri chỉ bất đãi, khả dĩ trường cửu."</p>
+            <span id="author" class="quote-author show">— Lão Tử —</span>
+        </div>
+
+        <button class="btn" onclick="getRandomQuote()">Khám Phá Câu Nói Khác</button>
+    </div>
+
+    <footer>
+        <p>Được thiết kế với sự tĩnh lặng và đam mê công nghệ.</p>
+    </footer>
+
+    <script>
+        // Danh sách các câu nói
+        const quotes = [
+            {
+                text: "Biết người là trí, tự biết mình mới là sáng suốt. Thắng được người là có sức mạnh, thắng được chính mình mới là kẻ mạnh thực sự.",
+                author: "— Lão Tử —"
+            },
+            {
+                text: "Đạo sinh một, một sinh hai, hai sinh ba, ba sinh vạn vật.",
+                author: "— Lão Tử —"
+            },
+            {
+                text: "Nước là mềm mại nhất nhưng có thể xói mòn cả đá cứng. Mềm thắng cứng, yếu thắng mạnh.",
+                author: "— Lão Tử —"
+            },
+            {
+                text: "Không quan trọng bạn đi chậm thế nào, miễn là bạn đừng bao giờ dừng lại.",
+                author: "— Khổng Tử —"
+            },
+            {
+                text: "Người có trí tuệ không bao giờ bối rối, người nhân từ không bao giờ lo âu, người dũng cảm không bao giờ sợ hãi.",
+                author: "— Khổng Tử —"
+            },
+            {
+                text: "Học mà không suy nghĩ thì uổng công, suy nghĩ mà không học thì nguy hiểm.",
+                author: "— Khổng Tử —"
+            },
+            {
+                text: "Đạo ở ngay gần mà người ta lại đi tìm ở xa, việc dễ ở ngay trước mắt mà người ta lại đi làm việc khó.",
+                author: "— Mạnh Tử (Tư tưởng Nho giáo) —"
+            }
+        ];
+
+        function getRandomQuote() {
+            const quoteElement = document.getElementById("quote");
+            const authorElement = document.getElementById("author");
+
+            // Thêm hiệu ứng mờ đi
+            quoteElement.classList.remove("show");
+            authorElement.classList.remove("show");
+
+            setTimeout(() => {
+                // Chọn ngẫu nhiên một câu
+                const randomIndex = Math.floor(Math.random() * quotes.length);
+                quoteElement.innerText = `"${quotes[randomIndex].text}"`;
+                authorElement.innerText = quotes[randomIndex].author;
+
+                // Hiện lại với hiệu ứng mượt mà
+                quoteElement.classList.add("show");
+                authorElement.classList.add("show");
+            }, 300);
+        }
+    </script>
+
+</body>
+</html>
